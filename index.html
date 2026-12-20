@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>くまりーまん 公式ホームページ</title>
+<style>
+  /*
+    Concept:
+    1) A pastel watercolor diary (rejected: does not match bold outline flat art).
+    2) A glossy corporate intranet (rejected: too stiff and cold).
+    3) An illustrated comic pamphlet / Animal Shoji employee badge board —
+       bold #1B1B1B ink outlines (3px), flat solid fills, crisp offset hard shadows,
+       matching Kumarii-man's exact thick-line flat-color illustration style.
+    Ground: warm cream (#FFF7E8) below a flat sky-blue (#86D0FF) & grass-green (#8BD14B) hero.
+  */
+
+  @font-face {
+    font-family: "KumariiRound";
+    src: url("fonts/MPLUSRounded1c-ExtraBold-sub.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --ink: #1B1B1B;
+    --sky: #86D0FF;
+    --grass: #8BD14B;
+    --grass-dark: #6EB532;
+    --cream: #FFF7E8;
+    --white: #FFFFFF;
+    --navy: #21335C;
+    --tie: #1E40AF;
+    --bear: #C9956B;
+    --bear-light: #F3DCC7;
+    --salmon: #F47B60;
+    --yellow: #FFD447;
+    --line-green: #06C755;
+    --mint: #D7F5E3;
+    --sun-soft: #FFF1B8;
+    --sky-soft: #DCF0FF;
+    --radius: 18px;
+    --border: 3px solid var(--ink);
+    --shadow: 4px 4px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Jua", "Pretendard", "BIZ UDGothic", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    background: var(--sky);
+    border-bottom: var(--border);
+    overflow: hidden;
+    padding-top: 24px;
+  }
+
+  .hero-sky-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 20px 0;
+    text-align: center;
+  }
+
+  /* ---- TITLE BOARD (Single focal point) ---- */
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--navy);
+    margin: 0 0 12px;
+  }
+
+  .title-board {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    padding: 20px 36px 18px;
+    background: var(--white);
+    border: 4px solid var(--ink);
+    border-radius: 26px;
+    box-shadow: 0 8px 0 var(--navy), 0 8px 0 3px var(--ink);
+    margin-bottom: 18px;
+  }
+  .title-board::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 2.5px dashed #E5CFAF;
+    border-radius: 18px;
+    pointer-events: none;
+  }
+  .title-deco {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+  }
+  .title-deco-tl { top: -15px; left: -12px; }
+  .title-deco-br { bottom: -14px; right: -10px; }
+
+  .hero-title {
+    position: relative;
+    margin: 0;
+    font-family: "KumariiRound", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", sans-serif;
+    font-size: clamp(36px, 9.4vw, 60px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 0px;
+  }
+
+  .title-divider {
+    height: 3.5px;
+    background: var(--salmon);
+    border-radius: 99px;
+    margin: 12px auto 10px;
+    max-width: 240px;
+  }
+
+  .hero-sub {
+    position: relative;
+    margin: 0;
+    font-size: clamp(13.5px, 3.6vw, 16px);
+    font-weight: 800;
+    color: #5C4030;
+    letter-spacing: 0.04em;
+  }
+
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 2px auto 12px;
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13.5px;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
+  }
+  .pill-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+  .pill-line { background: var(--line-green); color: var(--white); }
+  .pill-suzuri { background: var(--salmon); color: var(--white); }
+  .pill-x { background: var(--navy); color: var(--white); }
+
+  .hero-stage {
+    position: relative;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .grass-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36%;
+    background: var(--grass);
+    border-top: var(--border);
+    z-index: 1;
+  }
+  .grass-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background: var(--grass-dark);
+    border-top: 2px solid var(--ink);
+  }
+
+  .hero-chars {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: min(100%, 820px);
+    height: auto;
+    margin: 0 auto;
+    transform: translateY(6px);
+  }
+
+  /* ---- MAIN CONTAINER ---- */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 16px calc(56px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: 12px;
+    font-family: "KumariiRound", "Hiragino Maru Gothic ProN", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .bg-yellow { background: var(--yellow); }
+  .bg-mint { background: var(--mint); }
+  .bg-salmon { background: var(--salmon); color: var(--white); }
+  .bg-sky { background: var(--sky-soft); }
+  .bg-bear { background: var(--bear-light); }
+
+  /* ---- PROFILE / ID CARD ---- */
+  .id-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .id-card-bar {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .id-card-tag {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .id-card-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (min-width: 680px) {
+    .id-card-body {
+      grid-template-columns: 220px 1fr;
+      padding: 24px 28px;
+    }
+  }
+
+  .id-photo {
+    background: var(--sun-soft);
+    border: var(--border);
+    border-radius: 16px;
+    padding: 14px 12px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+  .id-photo img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .id-name {
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0 0 6px;
+  }
+  .id-intro {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .spec-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .spec-label {
+    font-weight: 900;
+    color: var(--navy);
+    min-width: 82px;
+  }
+  .spec-val {
+    font-weight: 700;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  /* ---- OFFICIAL LINKS ---- */
+  .link-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .link-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .big-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    min-height: 82px;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .big-link:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .big-link.is-x { background: var(--sky-soft); }
+  .big-link.is-suzuri { background: #FFE6DF; }
+
+  .big-link-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    border: 2.5px solid var(--ink);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .big-link-thumb img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+  }
+  .big-link-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .big-link-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0 0 2px;
+  }
+  .big-link-desc {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .arrow-chip {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ---- LINE STICKERS ---- */
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 600px) {
+    .sticker-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 860px) {
+    .sticker-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .sticker-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .sticker-card:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .sticker-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 2.5px solid var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .t-v1 { background: #E3EEFF; }
+  .t-v2 { background: #E2F7D2; }
+  .t-v3 { background: #FFE2D9; }
+  .t-v4 { background: #FFF2BE; }
+  .t-v5 { background: #F5E0FF; }
+  .t-v6 { background: #FFDDF0; }
+
+  .sticker-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .sticker-art {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sticker-art img {
+    max-height: 108px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .sticker-title {
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .sticker-meta {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .sticker-cta {
+    margin-top: auto;
+    background: var(--line-green);
+    color: var(--white);
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 900;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* ---- FRIENDS ---- */
+  .friends-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .friends-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .friend-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 12px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .friend-pic {
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 6px 0;
+    height: 136px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .friend-pic img {
+    max-height: 124px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .fp-lion { background: #FFF0BE; }
+  .fp-fox { background: #FFE2CF; }
+  .fp-cat { background: #DCEEFF; }
+  .fp-koala { background: #E3F6D5; }
+
+  .friend-role {
+    display: inline-block;
+    margin: 0 auto;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .friend-name {
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0;
+  }
+  .friend-desc {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: var(--border);
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 22px 16px calc(28px + env(safe-area-inset-bottom));
+    font-size: 13px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- Flat outlined sky decorations matching Kumarii-man's thick-line vector look -->
+  <svg class="hero-sky-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <!-- Sun -->
+    <circle cx="1070" cy="78" r="42" fill="#FFD447" stroke="#1B1B1B" stroke-width="4"/>
+    <!-- Left cloud -->
+    <path d="M90 120 C75 120 65 108 68 95 C52 92 48 70 64 62 C68 42 96 38 110 52 C126 36 162 42 164 66 C182 68 186 94 170 104 C172 114 162 120 150 120 Z"
+          fill="#FFFFFF" stroke="#1B1B1B" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Right cloud -->
+    <path d="M930 165 C918 165 910 156 912 146 C898 144 895 126 908 118 C912 102 936 98 948 110 C962 96 992 100 994 120 C1008 122 1012 142 998 152 C1000 160 992 165 982 165 Z"
+          fill="#FFFFFF" stroke="#1B1B1B" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tiny flat spark dots -->
+    <circle cx="240" cy="64" r="7" fill="#FFD447" stroke="#1B1B1B" stroke-width="3"/>
+    <circle cx="980" cy="62" r="6" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="3"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">アニマル商事・公式サイト</p>
+    <div class="title-board">
+      <svg class="title-deco title-deco-tl" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2 L19.5 11.5 L29 15 L19.5 18.5 L16 28 L12.5 18.5 L3 15 L12.5 11.5 Z" fill="#FFD447" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="hero-title">くまりーまん</h1>
+      <div class="title-divider" aria-hidden="true"></div>
+      <p class="hero-sub">〜ゆるくてまじめな、働くくまの毎日〜</p>
+      <svg class="title-deco title-deco-br" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 4 L18.8 12.2 L27 15 L18.8 17.8 L16 26 L13.2 17.8 L5 15 L13.2 12.2 Z" fill="#F47B60" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <nav class="quick-nav" aria-label="クイックメニュー">
+      <a class="pill-btn pill-line" href="#stickers">LINEスタンプ一覧</a>
+      <a class="pill-btn pill-suzuri" href="#links">公式グッズ・X</a>
+      <a class="pill-btn pill-x" href="#friends">なかまたち</a>
+    </nav>
+    <div class="hero-stage">
+      <div class="grass-band" aria-hidden="true"></div>
+      <img class="hero-chars" src="images/hero_5friends.png" alt="くまりーまんとアニマル商事の仲間たち">
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 自己紹介（社員証スタイル） -->
+  <section id="profile">
+    <div class="section-head">
+      <span class="section-badge bg-yellow">社員証・プロフィール</span>
+    </div>
+    <div class="id-card">
+      <div class="id-card-bar">
+        <span>ANIMAL SHOJI CO., LTD.</span>
+        <span class="id-card-tag">正社員</span>
+      </div>
+      <div class="id-card-body">
+        <div class="id-photo">
+          <img src="images/kumariiman_wave.png" alt="手を振るくまりーまん">
+        </div>
+        <div>
+          <h2 class="id-name">くまりーまん</h2>
+          <p class="id-intro">はじめまして！アニマル商事で働く「くまりーまん」です。ちょっとおっちょこちょいだけど一生懸命。定時で上がっておいしいものを食べるのが生きがいです。</p>
+          <ul class="spec-list">
+            <li class="spec-item"><span class="spec-label">所属</span><span class="spec-val">アニマル商事（電車通勤・一人称は「ぼく」）</span></li>
+            <li class="spec-item"><span class="spec-label">好きなもの</span><span class="spec-val">定時退社・シャケ弁当（皮まで食べる派）・ピカピカの革靴</span></li>
+            <li class="spec-item"><span class="spec-label">苦手なもの</span><span class="spec-val">残業・朝の満員電車</span></li>
+            <li class="spec-item"><span class="spec-label">ちょっとした癖</span><span class="spec-val">会議中に無意識に耳をぽりぽり掻く</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 公式リンク（X & SUZURI） -->
+  <section id="links">
+    <div class="section-head">
+      <span class="section-badge bg-salmon">公式SNS・グッズ</span>
+    </div>
+    <div class="link-grid">
+      <a class="big-link is-x" href="https://x.com/kumariiman_jp" target="_blank" rel="noopener noreferrer">
+        <div class="big-link-thumb"><img src="images/stamp_like.png" alt="くまりーまんX"></div>
+        <div class="big-link-text">
+          <p class="big-link-title">公式X（@kumariiman_jp）</p>
+          <p class="big-link-desc">アニマル商事の日常や休日のつぶやきを更新中！</p>
+        </div>
+        <span class="arrow-chip" aria-hidden="true">→</span>
+      </a>
+      <a class="big-link is-suzuri" href="https://suzuri.jp/kumariiman" target="_blank" rel="noopener noreferrer">
+        <div class="big-link-thumb"><img src="images/stamp_happy.png" alt="SUZURI公式ショップ"></div>
+        <div class="big-link-text">
+          <p class="big-link-title">SUZURI 公式ショップ</p>
+          <p class="big-link-desc">アクキー・缶バッジ・マグ・トート・Tシャツの5点！</p>
+        </div>
+        <span class="arrow-chip" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- LINEスタンプ一覧（販売中の第1〜6弾のみ） -->
+  <section id="stickers">
+    <div class="section-head">
+      <span class="section-badge bg-mint">LINEスタンプ（販売中）</span>
+    </div>
+    <div class="sticker-grid">
+      <a class="sticker-card" href="https://line.me/S/sticker/38335160" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v1"><span>第1弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v1.png" alt="サラリーマン日常40"></div>
+          <h3 class="sticker-title">サラリーマン日常40</h3>
+          <p class="sticker-meta">お仕事・シャケ弁当・毎日使える基本の40個。</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+      <a class="sticker-card" href="https://line.me/S/sticker/38303896" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v2"><span>第2弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v2.png" alt="仲間とオフの日常40"></div>
+          <h3 class="sticker-title">仲間とオフの日常40</h3>
+          <p class="sticker-meta">部長や同僚とのやり取り、休日のまったりに。</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+      <a class="sticker-card" href="https://line.me/S/sticker/38280741" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v3"><span>第3弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v3.png" alt="冬・年末年始＆お祝い40"></div>
+          <h3 class="sticker-title">冬・年末年始＆お祝い40</h3>
+          <p class="sticker-meta">寒い季節の挨拶、年末年始や乾杯シーズンに。</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+      <a class="sticker-card" href="https://line.me/S/sticker/38503285" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v4"><span>第4弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v4.png" alt="丁寧・敬語ビジネス40"></div>
+          <h3 class="sticker-title">丁寧・敬語ビジネス40</h3>
+          <p class="sticker-meta">上司や取引先にも安心して送れる敬語セット。</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+      <a class="sticker-card" href="https://line.me/S/sticker/38522842" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v5"><span>第5弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v5.png" alt="関西弁40"></div>
+          <h3 class="sticker-title">関西弁40</h3>
+          <p class="sticker-meta">くまりーまんがゆるっと関西弁で返事します！</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+      <a class="sticker-card" href="https://line.me/S/sticker/38542379" target="_blank" rel="noopener noreferrer">
+        <div class="sticker-top t-v6"><span>第6弾</span><span>40個セット</span></div>
+        <div class="sticker-body">
+          <div class="sticker-art"><img src="images/sticker_v6.png" alt="家族・夫婦・恋人との毎日40"></div>
+          <h3 class="sticker-title">家族・夫婦・恋人との毎日40</h3>
+          <p class="sticker-meta">帰宅・家事・ありがとうの普段づかい40個。</p>
+          <span class="sticker-cta">LINE STOREで見る</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- なかまたち紹介 -->
+  <section id="friends">
+    <div class="section-head">
+      <span class="section-badge bg-sky">アニマル商事のなかまたち</span>
+    </div>
+    <div class="friends-grid">
+      <article class="friend-card">
+        <div class="friend-pic fp-lion"><img src="images/raionjima.png" alt="らいおんじま部長"></div>
+        <span class="friend-role">頼れる上司</span>
+        <h3 class="friend-name">らいおんじま部長</h3>
+        <p class="friend-desc">厳しくも部下思いのリーダー。いざという時の判断が頼もしい。</p>
+      </article>
+      <article class="friend-card">
+        <div class="friend-pic fp-fox"><img src="images/kitsunezaki.png" alt="きつねざきさん"></div>
+        <span class="friend-role">社内のエース</span>
+        <h3 class="friend-name">きつねざきさん</h3>
+        <p class="friend-desc">頭が切れて要領よし。少し調子がいいけど憎めない同僚。</p>
+      </article>
+      <article class="friend-card">
+        <div class="friend-pic fp-cat"><img src="images/nekoyama.png" alt="ねこやまくん"></div>
+        <span class="friend-role">元気な後輩</span>
+        <h3 class="friend-name">ねこやまくん</h3>
+        <p class="friend-desc">くまりーまんを尊敬中。淹れてくれる温かいお茶やコーヒーが絶品。</p>
+      </article>
+      <article class="friend-card">
+        <div class="friend-pic fp-koala"><img src="images/koarada.png" alt="こあらださん"></div>
+        <span class="friend-role">社外の友人</span>
+        <h3 class="friend-name">こあらださん</h3>
+        <p class="friend-desc">昔からのマイペースな友人。時々ハッとする助言をくれる相談相手。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © くまりーまん（アニマル商事）
+</footer>
+
+</body>
+</html>
